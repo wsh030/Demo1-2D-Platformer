@@ -6,7 +6,11 @@ public class PlayerInput : MonoBehaviour
 {
     [Header("跳跃指令最大留存时间（s）")]
     [SerializeField] private float jumpBufferTime = 0.1f;
+    [SerializeField] private HoldButton leftButton;
+    [SerializeField] private HoldButton rightButton;
+    [SerializeField] private HoldButton jumpButton;
 
+    private bool prevJumpHeld;
     public float MoveX { get; private set; }
     public float JumpBufferTimer { get; private set; }
 
@@ -17,8 +21,16 @@ public class PlayerInput : MonoBehaviour
 
     public void Tick()//tick翻译为一瞬间，理解为帧
     {
-        MoveX = Input.GetAxisRaw("Horizontal");
+        //触屏逻辑
+        float keyX = Input.GetAxisRaw("Horizontal");
+        float touchX = (rightButton.IsHeld ? 1f : 0f) - (leftButton.IsHeld ? 1f : 0f);
+        
+        
+        MoveX = Mathf.Abs(touchX) > 0.01f ? touchX : keyX;//keyX是键盘输入，touchX是触屏输入，Abs是取绝对值
 
+        //
+        //MoveX = Input.GetAxisRaw("Horizontal");
+        /*
         if (Input.GetKeyDown(KeyCode.K))
         {
             JumpBufferTimer = jumpBufferTime;
@@ -31,6 +43,19 @@ public class PlayerInput : MonoBehaviour
         {
             IsHoldingJump = false;
         }
+        JumpBufferTimer -= Time.deltaTime;
+        */
+        //改成长按判定，不在用按下松开判定
+        bool jumpHeld = Input.GetKey(KeyCode.K) || jumpButton.IsHeld;
+
+        if(jumpHeld&& !prevJumpHeld)//按住&&前一逻辑帧未按=>按下的时刻
+        {
+            JumpBufferTimer = jumpBufferTime;
+        }
+        IsHoldingJump = jumpHeld;
+        prevJumpHeld = jumpHeld;
+
+
         JumpBufferTimer -= Time.deltaTime;
     }
 

@@ -21,6 +21,10 @@ public class PlayerMotor : MonoBehaviour//物理运动执行类
     [SerializeField] private float maxFallSpeed = 22f;//下落速度最大值
     [Header("跳跃截断")]
     [SerializeField] private float jumpCutMultiplier = 0.45f;
+    [Header("顶点滞空")]//起跳-允许滞空-最高点-执行滞空
+    [SerializeField] private float apexSpeed = 1.5f;//rb.vy小于它，说明接近顶点了
+    [SerializeField] private float apexHangTime = 0.1f;//滞空持续时间
+    [SerializeField, Range(0f, 1f)] private float apexGravityScale = 0.25f;//滞空时重力倍率
 
     [Header("攀墙下坠")]
     [SerializeField] private float inWallSpeed = 3f;
@@ -29,6 +33,11 @@ public class PlayerMotor : MonoBehaviour//物理运动执行类
     private Rigidbody2D rb;
     private bool jumpCutDone;
     private float InWallTimer;
+
+    private bool apexAvailable;//是否允许滞空
+    private bool apexUsed;//起跳后是否触发使用
+    private float apexTimer;
+    private JumpKind lastJumpKind;
 
     //public float VerticalSpeed => rb.velocity.y;//对外暴露y轴速度，权限只读
     bool grounded => ground.isTouchingGround && !jump.IsGroundLocked;
@@ -54,6 +63,12 @@ public class PlayerMotor : MonoBehaviour//物理运动执行类
         {
             vy = jump.Result.UpSpeed;
             jumpCutDone = false;
+
+            //每次跳跃都有滞空
+            apexAvailable = true;
+            apexUsed = false;
+            apexTimer = 0f;
+
             if (jump.Result.HorizontalSpeed > 0f)
                 vx = jump.Result.HorizontalDir * jump.Result.HorizontalSpeed;
         }
@@ -62,6 +77,11 @@ public class PlayerMotor : MonoBehaviour//物理运动执行类
             vy = 0f;
             jumpCutDone = false;
             InWallTimer = 0f;
+
+            //地面不参与滞空相关，落地清除
+            apexAvailable = false;
+            apexUsed = false;
+            apexTimer = 0f;
         }
         else if (wall.IsPressingTowardWall(input.MoveX)&& !jump.IsWallJumpLocked)//墙上时
         {
@@ -72,6 +92,11 @@ public class PlayerMotor : MonoBehaviour//物理运动执行类
             {
                 vy = -inWallSpeed;
             }
+
+
+
+            apexAvailable = false;
+            apexTimer = 0f;
         }
         else//在空中
         {
@@ -83,7 +108,20 @@ public class PlayerMotor : MonoBehaviour//物理运动执行类
                 jumpCutDone = true;
             }
 
+            //是否最高点，快到最高点消费滞空，如何消费：重力衰减
+            if (apexAvailable && !apexUsed&&Mathf.Abs(vy) <= apexSpeed)
+            {
+                apexUsed = true;
+                apexTimer = apexHangTime;
+            }
+
             float g = vy > 0f ? riseGravity : fallGravity;
+            if (apexTimer > 0f)
+            {
+                apexTimer -= Time.fixedDeltaTime;
+                g = g * apexGravityScale;
+            }
+
             vy -= g * Time.fixedDeltaTime;
 
             if (vy < -maxFallSpeed) vy = -maxFallSpeed;
