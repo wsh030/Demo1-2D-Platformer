@@ -6,9 +6,10 @@ public class PlayerInput : MonoBehaviour
 {
     [Header("跳跃指令最大留存时间（s）")]
     [SerializeField] private float jumpBufferTime = 0.1f;
-    [SerializeField] private HoldButton leftButton;
-    [SerializeField] private HoldButton rightButton;
+    //[SerializeField] private HoldButton leftButton;
+    //[SerializeField] private HoldButton rightButton;
     [SerializeField] private HoldButton jumpButton;
+    [SerializeField] private JoyStickBoxMove boxMove;
 
     private bool prevJumpHeld;
     public float MoveX { get; private set; }
@@ -23,11 +24,11 @@ public class PlayerInput : MonoBehaviour
     {
         //触屏逻辑
         float keyX = Input.GetAxisRaw("Horizontal");
-        float touchX = (rightButton.IsHeld ? 1f : 0f) - (leftButton.IsHeld ? 1f : 0f);
-        
-        
-        MoveX = Mathf.Abs(touchX) > 0.01f ? touchX : keyX;//keyX是键盘输入，touchX是触屏输入，Abs是取绝对值
+        //float touchX = (rightButton.IsHeld ? 1f : 0f) - (leftButton.IsHeld ? 1f : 0f);
+       
 
+        //MoveX = Mathf.Abs(touchX) > 0.01f ? touchX : keyX;//keyX是键盘输入，touchX是触屏输入，Abs是取绝对值
+        MoveX = boxMove.value!=0?boxMove.value: keyX;
         //
         //MoveX = Input.GetAxisRaw("Horizontal");
         /*

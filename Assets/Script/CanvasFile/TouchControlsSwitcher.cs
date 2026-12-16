@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class TouchControlsSwitcher : MonoBehaviour//AI提供，手机端激活触屏按钮UI,电脑端失活。
 {
-    [SerializeField] private GameObject leftButton;
-    [SerializeField] private GameObject rightButton;
+    [SerializeField] private GameObject MoveButton;
     [SerializeField] private GameObject upButton;
 
 #if UNITY_EDITOR
@@ -20,8 +19,7 @@ public class TouchControlsSwitcher : MonoBehaviour//AI提供，手机端激活触屏按钮UI
         if (simulateMobile) isMobile = true;
 #endif
 
-        leftButton.SetActive(isMobile);
-        rightButton.SetActive(isMobile);
+        MoveButton.SetActive(isMobile);
         upButton.SetActive(isMobile);
     }
 }
