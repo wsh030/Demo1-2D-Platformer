@@ -1,7 +1,6 @@
 
 using TMPro;
 using UnityEngine;
-
 using UnityEngine.SceneManagement;
 
 public class GameFlow : MonoBehaviour
@@ -13,6 +12,10 @@ public class GameFlow : MonoBehaviour
 
     [Header("暂停面板")]
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject nextButton;//通关界面下一关按钮
+
+    [SerializeField] private LevelCatalog catalog;//只读目录
+
     private bool cleared;
     private bool paused;
 
@@ -63,8 +66,22 @@ public class GameFlow : MonoBehaviour
         paused = false;
 
         int apples = CountManager.Instance.score;
-
         winScoreText.text = "苹果×" + apples;
+
+        string currentScene = SceneManager.GetActiveScene().name;
+        LevelEntry currentLevel = catalog.GetBySceneName(currentScene);
+        //最后一关【下一关】按钮隐藏，通关数据保存。
+        if (currentLevel != null)
+        {
+
+            LevelEntry next = catalog.GetNext(currentLevel.id);
+            GameProgress.MarkLevelCleared(currentLevel.id, apples,next!=null?next.id:0);
+            nextButton.SetActive(next != null);
+        }
+
+
+
+
         winPanel.SetActive(true);
         if (pausePanel != null) pausePanel.SetActive(false);
         Time.timeScale = 0f;
@@ -75,4 +92,27 @@ public class GameFlow : MonoBehaviour
         Time.timeScale = 1;
         SceneManager.LoadScene(0);
     }
+
+    public void RestartPlaythisLevel()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    
+    public void NextLevel()//下一关按钮引用
+    {
+        string currentScene = SceneManager.GetActiveScene().name;
+        LevelEntry currentLevel = catalog.GetBySceneName(currentScene);
+        LevelEntry nextLevel = catalog.GetNext(currentLevel.id);
+
+        if (nextLevel==null)
+        {
+            return;
+        }
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(nextLevel.sceneName);
+    }
+
+    
 }

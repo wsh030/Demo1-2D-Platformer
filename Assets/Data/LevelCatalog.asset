@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 433d1422b48e85a4c9c28c0bfc171900, type: 3}
+  m_Name: LevelCatalog
+  m_EditorClassIdentifier: 
+  levels:
+  - id: 1
+    levelName: "\u7B2C\u4E00\u5173"
+    sceneName: Level01
+  - id: 2
+    levelName: "\u7B2C\u4E8C\u5173"
+    sceneName: Level02
+  - id: 3
+    levelName: "\u7B2C\u4E09\u5173"
+    sceneName: Level03
+  - id: 4
+    levelName: "\u7B2C\u56DB\u5173"
+    sceneName: Level04

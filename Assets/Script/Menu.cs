@@ -7,8 +7,14 @@ public class Menu : MonoBehaviour
 {
     public void GameStart()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene("Level01");
     }
+
+    public void OpenLevel()
+    {
+        SceneManager.LoadScene("Level");
+    }
+
     public void GameExit()
     {
         Application.Quit();

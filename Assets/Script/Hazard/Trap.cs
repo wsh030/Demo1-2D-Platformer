@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public class Trap : MonoBehaviour//陷阱脚本，检测是否有玩家触发陷阱
