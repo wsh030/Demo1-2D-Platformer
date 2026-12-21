@@ -11,7 +11,16 @@ public class LevelCatalog : ScriptableObject
     //提供一些方法
     //添加元素：手动拉取加入。
     //获取元素、遍历数组。获取长度,根据下标获取元素，或反过来，还有获取后一个元素
-    int Count => levels.Count;
+    public int Count => levels.Count;
+
+    public LevelEntry GetByIndex(int index)
+    {
+        if (index < 0 || index >= levels.Count) return null;
+
+        return levels[index];
+
+    }
+
     public LevelEntry GetById(int id)
     {
         foreach(LevelEntry entry in levels){

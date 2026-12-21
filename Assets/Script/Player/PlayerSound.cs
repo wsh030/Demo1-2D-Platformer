@@ -35,4 +35,10 @@ public class PlayerSound : MonoBehaviour
         if (running && !runSound.isPlaying) runSound.Play();
         else if (!running && runSound.isPlaying) runSound.Stop();
     }
+
+    public void StopAll()
+    {
+        jumpSound.Stop();
+        runSound.Stop();
+    }
 }

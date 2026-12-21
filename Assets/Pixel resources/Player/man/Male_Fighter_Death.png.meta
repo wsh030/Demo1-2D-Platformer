@@ -139,19 +139,19 @@ TextureImporter:
       name: Male_Fighter_Death_0
       rect:
         serializedVersion: 2
-        x: 25
+        x: 0
         y: 0
-        width: 15
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b9e97f10869f57f40a25310df1a5af37
-      internalID: -1218186128
+      spriteID: eeed98e6f2c0a1745bb21f0ecfb4c988
+      internalID: 1307624812
       vertices: []
       indices: 
       edges: []
@@ -160,19 +160,19 @@ TextureImporter:
       name: Male_Fighter_Death_1
       rect:
         serializedVersion: 2
-        x: 85
+        x: 64
         y: 0
-        width: 18
-        height: 23
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3932243fac047c7489a7b5fb01c1d58b
-      internalID: -562532451
+      spriteID: 29f03c50bbab435408e29a014dc94763
+      internalID: 2035451053
       vertices: []
       indices: 
       edges: []
@@ -181,19 +181,19 @@ TextureImporter:
       name: Male_Fighter_Death_2
       rect:
         serializedVersion: 2
-        x: 142
-        y: 4
-        width: 23
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f80f763de56ea8f4c80681542d9b6679
-      internalID: -1090966493
+      spriteID: f2948fa27be72aa4a812966b5a63fa4d
+      internalID: -1930849837
       vertices: []
       indices: 
       edges: []
@@ -202,19 +202,19 @@ TextureImporter:
       name: Male_Fighter_Death_3
       rect:
         serializedVersion: 2
-        x: 204
+        x: 192
         y: 0
-        width: 26
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7d8931204dcde044e90c5e1881aba34f
-      internalID: -1036865711
+      spriteID: 5c0b0d39f601ec44ca9d7e516c5bf144
+      internalID: -999465292
       vertices: []
       indices: 
       edges: []
@@ -223,19 +223,19 @@ TextureImporter:
       name: Male_Fighter_Death_4
       rect:
         serializedVersion: 2
-        x: 267
-        y: 1
-        width: 26
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 0
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2662d62fae87ef84f82267e74e07c0b3
-      internalID: -1533986121
+      spriteID: c380ae93ccb52a642a0d3cbd68e40c50
+      internalID: -1909898116
       vertices: []
       indices: 
       edges: []
@@ -244,19 +244,19 @@ TextureImporter:
       name: Male_Fighter_Death_5
       rect:
         serializedVersion: 2
-        x: 330
+        x: 320
         y: 0
-        width: 26
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b7cc7bdd7223b3547a9ae52397ae7297
-      internalID: -1933760406
+      spriteID: 15d8b7b64266cb745aab22841c8ea56e
+      internalID: 1095442305
       vertices: []
       indices: 
       edges: []
@@ -272,12 +272,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Male_Fighter_Death_0: -1218186128
-      Male_Fighter_Death_1: -562532451
-      Male_Fighter_Death_2: -1090966493
-      Male_Fighter_Death_3: -1036865711
-      Male_Fighter_Death_4: -1533986121
-      Male_Fighter_Death_5: -1933760406
+      Male_Fighter_Death_0: 1307624812
+      Male_Fighter_Death_1: 2035451053
+      Male_Fighter_Death_2: -1930849837
+      Male_Fighter_Death_3: -999465292
+      Male_Fighter_Death_4: -1909898116
+      Male_Fighter_Death_5: 1095442305
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

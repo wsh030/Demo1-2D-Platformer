@@ -16,7 +16,10 @@ public class EatApple : MonoBehaviour
             {
                 CountManager.Instance.AddScore(scoreValue);
             }
-
+            if (GameAudio.Instance != null)
+            {
+                GameAudio.Instance.PlayApple();
+            }
 
             Destroy(this.gameObject);
         }

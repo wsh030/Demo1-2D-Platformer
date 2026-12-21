@@ -26,6 +26,11 @@ public class JumpAgain : MonoBehaviour
             //玩家刷新跳跃空中次数s
             PlayerJump jump = collision.GetComponent<PlayerJump>();
             jump.JumpAgain();
+
+            if (GameAudio.Instance != null)
+            {
+                GameAudio.Instance.PlayCoin();
+            }
             //硬币消失，不可交互，一段时间后重现
             StartCoroutine(CooldownAndRespawn());
         }
